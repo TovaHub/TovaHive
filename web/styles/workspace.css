@@ -1,0 +1,207 @@
+@reference "tailwindcss";
+
+@layer components {
+  .staff-workspace {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: 100dvh;
+    overflow: hidden;
+    background: white;
+  }
+  .workspace-empty {
+    min-width: 0;
+    min-height: 0;
+  }
+  .workspace-empty {
+    display: grid;
+    height: 100%;
+    place-items: center;
+  }
+  .project-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    min-height: 0;
+    padding: 18px 8px 12px;
+    border-inline-end: 1px solid var(--line);
+  }
+  .rail-brand,
+  .rail-language,
+  .rail-account,
+  .rail-add {
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    flex: none;
+  }
+  .rail-brand {
+    height: 42px;
+    width: 42px;
+  }
+  .rail-links {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+    gap: 6px;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .rail-project {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    padding: 10px 4px;
+    border-radius: 7px;
+    color: #56667a;
+    font-size: 11px;
+    line-height: 1.25;
+    font-weight: 550;
+    text-align: center;
+  }
+  .rail-project span {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rail-project.active {
+    color: #18456f;
+    font-weight: 700;
+    background: var(--accent-soft);
+  }
+  .rail-project:hover,
+  .rail-add:hover,
+  .rail-language:hover,
+  .rail-account:hover {
+    color: var(--accent);
+  }
+  .rail-add,
+  .rail-language,
+  .rail-account {
+    width: 44px;
+    min-height: 44px;
+    color: #536b81;
+  }
+  .rail-switch {
+    display: none;
+  }
+  .rail-settings-menu {
+    position: fixed;
+    inset: auto auto 60px 12px;
+    width: 178px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 8px 22px rgb(24 37 54 / 12%);
+  }
+  .rail-settings-menu .menu-list {
+    padding: 4px;
+  }
+  .rail-settings-menu.language-menu {
+    width: 166px;
+    max-height: calc(100dvh - 124px);
+    overflow-y: auto;
+    inset: auto auto 112px 12px;
+  }
+  .language-menu .menu-list button { justify-content: space-between; }
+  .language-menu button[aria-pressed=true],
+  .rail-language:has(+ .language-menu:popover-open) {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  @media (min-width: 761px) {
+    .rail-language { margin-bottom: -12px; }
+  }
+  .rail-settings-menu .menu-list button {
+    min-height: 40px;
+    padding: 7px 10px;
+  }
+  .menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+  }
+  .menu-list :is(button, a) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 4px;
+    text-align: left;
+    font-size: 14px;
+  }
+  .menu-list :is(button, a):hover {
+    background: var(--surface-subtle);
+  }
+  .project-menu a.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 650;
+  }
+  .project-menu a span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 761px) {
+    .staff-workspace:has(> .team-panel) {
+      grid-template-columns: 80px clamp(196px, 21.5vw, 278px) minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .staff-workspace {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    .project-rail {
+      flex-direction: row;
+      gap: 8px;
+      padding: 4px 14px;
+      border-inline-end: 0;
+      border-block-end: 1px solid var(--line);
+    }
+    .rail-brand {
+      width: 44px;
+      height: 44px;
+    }
+    .rail-links {
+      display: none;
+    }
+    .rail-settings-menu,
+    .rail-settings-menu.language-menu {
+      inset: 56px 14px auto auto;
+    }
+    .rail-settings-menu.language-menu {
+      max-height: calc(100dvh - 68px);
+    }
+    .rail-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-inline-end: auto;
+      min-height: 44px;
+      padding-inline: 10px;
+      border-radius: 7px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+  @media (max-width: 340px) {
+    .project-rail {
+      gap: 4px;
+      padding-inline: 8px;
+    }
+  }
+}

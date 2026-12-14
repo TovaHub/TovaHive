@@ -1,0 +1,237 @@
+@layer components {
+  .business-workspace {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .business-navigation {
+    display: flex;
+    align-items: center;
+    flex: none;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .business-navigation a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .business-content {
+    display: grid;
+    background: var(--workspace-bg);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+  .business-content .stream-header h2 {
+    min-width: 0;
+    padding-block: 6px;
+    overflow-wrap: anywhere;
+  }
+  .business-content .mobile-employees {
+    max-width: 45%;
+  }
+  .business-content .mobile-employees span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .employee-search {
+    flex: none;
+    margin-block-end: 4px;
+  }
+  .unit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding-block: 4px;
+    color: var(--accent);
+    line-height: 1.35;
+  }
+  .unit-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .project-settings {
+    padding: var(--content-top) var(--gutter) 40px;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+  }
+  .project-settings-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .project-settings-header h2 { font-size: 21px; }
+  .project-settings-header .icon { color: var(--soft-ink); }
+  .project-settings-header .icon:hover { color: var(--brand); }
+  .project-settings section {
+    max-width: 640px;
+    margin-top: 32px;
+  }
+  .project-settings h3 { margin-bottom: 12px; }
+  .project-settings .mcp-address { background: var(--surface); }
+  .lead-address-label,
+  .mcp-address {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lead-address-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .mcp-address {
+    min-height: 48px;
+    justify-content: space-between;
+    padding: 4px 6px 4px 12px;
+    border-radius: 7px;
+    background: var(--surface-subtle);
+  }
+  .mcp-address code {
+    min-width: 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .mcp-address .icon,
+  .mcp-address .text-btn,
+  .mcp-address .copy {
+    flex: none;
+    min-height: 40px;
+    padding-inline: 10px;
+  }
+  .lead-credential { margin-top: 18px; }
+  .credential-mask { letter-spacing: .08em; }
+  .credential-menu {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgb(24 37 54 / 12%);
+    padding: 0;
+    margin: auto;
+  }
+  @supports (position-area: bottom span-left) {
+    .credential-menu {
+      position-area: bottom span-left;
+      position-try-fallbacks: flip-block;
+      inset: auto;
+      margin: 4px 0;
+      justify-self: end;
+    }
+  }
+  .credential-menu .menu-list { min-width: 136px; padding: 4px; }
+  .credential-menu .menu-list button { min-height: 40px; padding: 7px 10px; }
+  .dialog:has(> .type-form) {
+    width: min(460px, calc(100vw - 32px));
+  }
+  .type-icon-picker { min-width: 0; }
+  .type-icon-picker legend { font-size: 14px; font-weight: 500; }
+  .type-icon-picker legend span {
+    margin-inline-start: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--soft-ink);
+  }
+  .type-icon-picker > div {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .type-icon-picker label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 42px;
+    border-radius: 7px;
+    cursor: pointer;
+    color: var(--soft-ink);
+  }
+  .type-icon-picker label:hover { background: var(--surface-subtle); }
+  .type-icon-picker label:has(:checked) { color: var(--brand); background: #e2edff; }
+  .type-icon-picker label:has(:focus-visible) { color: white; background: var(--brand); }
+  @media (max-width: 420px) {
+    .type-icon-picker > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .type-form input[aria-invalid="true"] + small { color: var(--danger); }
+  .type-form input:read-only {
+    background: var(--surface-subtle);
+    color: var(--soft-ink);
+  }
+  .group-types h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .group-types h3 span {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--soft-ink);
+  }
+  .type-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .type-list li {
+    max-width: 100%;
+  }
+  .type-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    min-height: 40px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+    font-size: 13px;
+    text-align: left;
+  }
+  .type-chip span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .type-chip small,
+  .type-chip svg {
+    color: var(--muted);
+  }
+  .type-chip small {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  .type-chip-add,
+  .type-chip:hover,
+  .type-chip:focus-visible {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  @media (min-width: 761px) {
+    .business-content:has(> .team-panel) {
+      grid-template-columns: calc(var(--gutter) + clamp(174px, 19vw, 248px)) minmax(0, 1fr);
+    }
+  }
+}
+@layer components {
+  .employee-plugin {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .employee-plugin .btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .employee-plugin ol { list-style: decimal; padding-inline-start: 1.25rem; }
+  .employee-plugin li { margin-top: 16px; padding-inline-start: 4px; }
+  .employee-plugin li::marker { color: var(--soft-ink); font-weight: 600; }
+  .employee-plugin .mcp-address { margin-top: 8px; padding-block: 8px; }
+  .employee-plugin code { white-space: pre-wrap; }
+  .employee-plugin .text-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; }
+}

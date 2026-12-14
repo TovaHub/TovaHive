@@ -1,0 +1,89 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  binaries:
+    needs: checks
+    strategy:
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, platform: linux-amd64 }
+          - { runner: ubuntu-24.04-arm, platform: linux-arm64 }
+          - { runner: macos-15-intel, platform: macos-amd64 }
+          - { runner: macos-15, platform: macos-arm64 }
+          - { runner: windows-2025, platform: windows-amd64 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - name: Verify and package the standalone server
+        shell: bash
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          mkdir bundle
+          cp LICENSE bundle/
+          file=tovahive
+          if [[ "$RUNNER_OS" == Windows ]]; then file=tovahive.exe; fi
+          cp "target/release/$file" bundle/
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(bundle/$file --version | tr -d '\r')" = "tovahive ${GITHUB_REF_NAME#v}"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            powershell.exe -NoProfile -Command 'Compress-Archive -Path bundle/* -DestinationPath tovahive-windows-amd64.zip'
+          else
+            COPYFILE_DISABLE=1 tar -C bundle -czf "tovahive-$PLATFORM.tar.gz" tovahive LICENSE
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tovahive-${{ matrix.platform }}
+          path: tovahive-*.*
+          if-no-files-found: error
+
+  publish:
+    needs: binaries
+    if: github.repository == 'TovaHub/TovaHive'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: tovahive-*
+          path: release
+          merge-multiple: true
+      - uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@v4
+      - name: Publish versioned images and release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          image=ghcr.io/tovahub/tovahive
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx build --platform linux/amd64,linux/arm64 --push \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$image:$GITHUB_REF_NAME" --tag "$image:latest" .
+          cp compose.yaml release/
+          (cd release && sha256sum compose.yaml tovahive-* > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag --generate-notes

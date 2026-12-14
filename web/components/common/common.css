@@ -1,0 +1,165 @@
+@layer components {
+  .brand {
+    @apply inline-flex items-center gap-2 text-[23px] tracking-tight text-(--text);
+  }
+  .empty-icon,
+  .avatar,
+  .login-icon {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .btn,
+  .primary,
+  .danger-btn,
+  .text-btn,
+  .copy,
+  .icon {
+    @apply inline-flex items-center justify-center gap-1.5 text-[13px] font-medium;
+  }
+  .btn,
+  .primary,
+  .danger-btn {
+    @apply min-h-10 rounded-[4px] border px-3;
+  }
+  .btn {
+    @apply border-(--line-strong) bg-white hover:bg-(--surface-subtle);
+  }
+  .primary {
+    @apply border-(--accent) bg-(--accent) text-white hover:bg-(--accent-hover);
+  }
+  .danger-btn {
+    @apply border-(--danger) bg-(--danger) text-white;
+  }
+  .text-btn,
+  .copy {
+    @apply text-(--link) hover:underline;
+  }
+  .danger {
+    color: var(--danger);
+  }
+  .icon,
+  .copy {
+    @apply rounded-[4px] p-1 hover:bg-(--surface-subtle);
+  }
+  .icon {
+    min-height: 32px;
+    min-width: 32px;
+  }
+  .empty {
+    @apply flex flex-col items-center gap-2 px-4 py-10 text-center text-(--muted);
+  }
+  .empty-icon,
+  .login-icon {
+    @apply size-10 rounded-[6px] bg-(--accent-soft) text-(--accent);
+  }
+  .empty strong {
+    color: var(--text);
+  }
+  .empty p,
+  .muted {
+    @apply text-[13px] leading-relaxed text-(--muted);
+  }
+  .avatar {
+    @apply size-8 rounded-full font-semibold;
+    background: #e1e5eb;
+    color: #68717f;
+  }
+  [data-working] .avatar { background: #3273dc; color: white; }
+  [data-working] .tone-1 { background: #078579; }
+  [data-working] .tone-2 { background: #5263d1; }
+  [data-working] .tone-3 { background: #1676a7; }
+  [data-working] .avatar-symbol, .group-settings .avatar-symbol {
+    background: var(--symbol-color);
+    color: white;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-[4px] bg-(--surface-subtle) px-2 py-1 text-[11px] font-medium text-(--muted);
+  }
+  .pill i {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+  }
+  .stage-working {
+    background: #eaf6ee;
+    color: var(--green);
+  }
+  .dialog {
+    margin: auto;
+    padding: 0;
+    background: var(--surface);
+    color: var(--text);
+    width: min(540px, calc(100vw - 32px));
+    max-height: 90dvh;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .dialog::backdrop {
+    background: rgb(30 25 20 / 24%);
+  }
+  .dialog-head,
+  .dialog-foot {
+    @apply flex items-center justify-between gap-3 border-(--line) bg-white px-5 py-3;
+  }
+  .dialog-head {
+    @apply sticky top-0 z-10 border-b;
+  }
+  .dialog-foot {
+    @apply justify-end border-t;
+  }
+  .dialog-body {
+    padding: 20px;
+  }
+  .dialog-body p {
+    line-height: 1.6;
+  }
+  .form-body {
+    @apply flex flex-col gap-4;
+  }
+  .field {
+    @apply flex min-w-0 flex-col gap-1.5 text-sm;
+  }
+  .field > span:first-child,
+  .checkbox {
+    font-weight: 500;
+  }
+  .field input {
+    @apply min-h-10 w-full min-w-0 rounded-[4px] border border-(--line-strong) bg-white px-3 py-2;
+  }
+  .field input:disabled {
+    background: var(--surface-subtle);
+    color: var(--muted);
+  }
+  .field small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .secret,
+  .checkbox {
+    @apply flex items-center gap-2;
+  }
+  .secret {
+    @apply min-w-0 justify-between rounded-[4px] border border-(--line) bg-(--surface-subtle) p-3;
+  }
+  .checkbox input {
+    accent-color: var(--accent);
+  }
+  .copy {
+    vertical-align: middle;
+  }
+  .copy small {
+    font-size: 10px;
+  }
+  @media (max-width: 720px) {
+    .dialog-body {
+      padding: 15px;
+    }
+    .dialog-head,
+    .dialog-foot {
+      padding: 10px 15px;
+    }
+  }
+}

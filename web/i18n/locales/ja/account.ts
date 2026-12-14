@@ -1,0 +1,26 @@
+import type account from "../en/account";
+
+export default {
+  welcome: "TovaHive へようこそ",
+  firstAdminHint: "管理者アカウントのパスワードを 8〜250 文字で設定してください。",
+  createAdmin: "管理者アカウントを作成",
+  creatingAdmin: "作成中…",
+  showPassword: "パスワードを表示",
+  hidePassword: "パスワードを隠す",
+  enter: "ワークスペースを開く",
+  signingIn: "ログイン中…",
+  signIn: "ログイン",
+  signInHint: "アカウントでプロジェクトを管理します。AI 責任者とスタッフはプロジェクトの MCP 認証情報で接続します。",
+  username: "ユーザー名",
+  password: "パスワード",
+  passwordMismatch: "新しいパスワードが一致しません。",
+  passwordSaved: "パスワードを更新しました。新しいパスワードでログインしてください。",
+  changePassword: "パスワードを変更",
+  displayName: "表示名",
+  currentPassword: "現在のパスワード",
+  newPassword: "新しいパスワード",
+  confirmPassword: "新しいパスワードを確認",
+  passwordHint: "8～250文字で入力してください。保存後は新しいパスワードで再度ログインしてください。",
+  setupPassword: "新しいパスワードを設定",
+  setupHint: "初回はパスワードを変更してからワークスペースに進んでください。",
+} satisfies typeof account;

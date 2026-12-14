@@ -1,0 +1,12 @@
+{
+  "name": "tovahub",
+  "interface": { "displayName": "TovaHub" },
+  "plugins": [
+    {
+      "name": "tovahive",
+      "source": { "source": "local", "path": "./plugins/tovahive" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

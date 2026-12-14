@@ -1,0 +1,61 @@
+name: Checks
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --locked --all-targets -- -D warnings
+      - run: cargo test --workspace --locked
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - run: cargo clippy --locked --all-features --all-targets -- -D warnings
+      - run: cargo test --locked --all-features
+      - run: npm test
+      - run: npx --no-install playwright-core install --with-deps chromium --only-shell
+      - run: npm run test:browser
+        env:
+          TOVAHIVE_TEST_SERVER: ./target/release/tovahive
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --wait --wait-timeout 90
+      - run: docker compose exec -T app tovahive db check
+      - run: curl --fail --silent http://127.0.0.1:3302/ | grep -q '<!doctype html>'
+      - name: Verify the container can back up and restore a populated database
+        run: |
+          origin=http://127.0.0.1:3302
+          curl -fsS "$origin/api/session" | jq -e '.setupRequired == true' >/dev/null
+          openssl rand -hex 32 | jq -R '{password: .}' |
+            curl -fsS -H "Origin: $origin" -H 'Content-Type: application/json' --data-binary @- "$origin/api/setup" |
+            jq -e '.authenticated and .user.username == "admin"' >/dev/null
+          docker compose exec -T app sh -ec '
+            dir=$(mktemp -d)
+            tovahive db backup "$dir/backup.sqlite"
+            export TOVAHIVE_DB="$dir/restored.sqlite"
+            tovahive db restore - < "$dir/backup.sqlite"
+            tovahive db check
+          '
+      - if: always()
+        run: docker compose down

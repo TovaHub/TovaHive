@@ -1,0 +1,84 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "tovahive",
+            "tool": "sync_status",
+            "input": {
+              "thread_id": "${session_id}",
+              "event": "UserPromptSubmit"
+            },
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PreModelRequest": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "tovahive",
+            "tool": "sync_status",
+            "input": {
+              "thread_id": "${session_id}",
+              "event": "PreModelRequest"
+            },
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "tovahive",
+            "tool": "sync_status",
+            "input": {
+              "thread_id": "${session_id}",
+              "event": "PermissionRequest"
+            },
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "tovahive",
+            "tool": "sync_status",
+            "input": {
+              "thread_id": "${session_id}",
+              "event": "Stop"
+            },
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "tovahive",
+            "tool": "sync_status",
+            "input": {
+              "thread_id": "${session_id}",
+              "event": "Interrupt"
+            },
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}

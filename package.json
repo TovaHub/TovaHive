@@ -1,0 +1,42 @@
+{
+  "name": "tovahive",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Elastic-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "NODE_ENV=development cargo run --locked",
+    "start": "./target/release/tovahive",
+    "build": "npm run typecheck && vite build && cargo build --release --locked --features dashboard",
+    "typecheck": "tsc --noEmit",
+    "test": "cargo build --locked && node --import tsx --test --test-concurrency=3 tests/*.test.ts",
+    "build:web": "tsc --project web/tsconfig.json && vite build",
+    "db": "cargo run --locked -- db",
+    "test:browser": "npm run build:web && cargo build --locked --features dashboard && node --import tsx --test tests/browser.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.4",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^24.9.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "playwright-core": "^1.63.0",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "5.9",
+    "vite": "^8.4.2"
+  }
+}

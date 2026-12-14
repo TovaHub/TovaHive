@@ -1,0 +1,25 @@
+import type logs from "../en/logs";
+
+export default {
+  logs: "Journal de travail",
+  shortLogs: "Journal",
+  members: "Membres du groupe",
+  employees: "Employés IA",
+  noMembers: "Ce groupe n’a pas encore de membres",
+  filterType: "Filtrer par type de travail",
+  emptyGroup: "Aucune entrée pour ce groupe",
+  searchMembers: "Rechercher un membre",
+  searchEmployees: "Rechercher un employé",
+  noEmployeeMatches: "Aucun employé trouvé",
+  noMemberMatches: "Aucun membre trouvé",
+  unknownEmployee: "Employé inconnu",
+  emptyLogs: "Le journal est vide",
+  reloadLogs: "Recharger le journal",
+  noLogMatches: "Aucune entrée correspondante",
+  clear: "Effacer les filtres",
+  pagination: "Pages du journal",
+  previousPage: "Page précédente",
+  nextPage: "Page suivante",
+  groupLogs: (name: string) => `Journal de travail de ${name}`,
+  page: (n: number) => `Page ${n}`,
+} satisfies typeof logs;

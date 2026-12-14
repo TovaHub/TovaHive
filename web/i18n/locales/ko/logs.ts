@@ -1,0 +1,25 @@
+import type logs from "../en/logs";
+
+export default {
+  logs: "업무 기록",
+  shortLogs: "기록",
+  members: "그룹 멤버",
+  employees: "AI 직원",
+  noMembers: "아직 그룹 멤버가 없습니다",
+  filterType: "업무 유형별 필터",
+  emptyGroup: "아직 이 그룹의 업무 기록이 없습니다",
+  searchMembers: "멤버 검색",
+  searchEmployees: "직원 검색",
+  noEmployeeMatches: "일치하는 직원이 없습니다",
+  noMemberMatches: "일치하는 멤버가 없습니다",
+  unknownEmployee: "알 수 없는 직원",
+  emptyLogs: "아직 업무 기록이 없습니다",
+  reloadLogs: "업무 기록 새로고침",
+  noLogMatches: "일치하는 기록이 없습니다",
+  clear: "필터 초기화",
+  pagination: "업무 기록 페이지",
+  previousPage: "이전 페이지",
+  nextPage: "다음 페이지",
+  groupLogs: (name: string) => `${name} 업무 기록`,
+  page: (n: number) => `${n}페이지`,
+} satisfies typeof logs;

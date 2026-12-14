@@ -1,0 +1,26 @@
+import type account from "../en/account";
+
+export default {
+  welcome: "歡迎使用 TovaHive",
+  firstAdminHint: "請為管理員帳號設定 8 至 250 個字元的密碼。",
+  createAdmin: "建立管理員帳號",
+  creatingAdmin: "正在建立帳號…",
+  showPassword: "顯示密碼",
+  hidePassword: "隱藏密碼",
+  enter: "進入工作區",
+  signingIn: "登入中…",
+  signIn: "登入",
+  signInHint: "使用個人帳號管理專案。AI 負責人和員工透過專案 MCP 憑證連線。",
+  username: "使用者名稱",
+  password: "密碼",
+  passwordMismatch: "兩次輸入的新密碼不一致。",
+  passwordSaved: "已更新密碼，請使用新密碼登入。",
+  changePassword: "變更密碼",
+  displayName: "顯示名稱",
+  currentPassword: "目前密碼",
+  newPassword: "新密碼",
+  confirmPassword: "確認新密碼",
+  passwordHint: "請輸入 8–250 個字元。儲存後請使用新密碼重新登入。",
+  setupPassword: "設定新密碼",
+  setupHint: "首次登入時，請先變更密碼再進入工作區。",
+} satisfies typeof account;

@@ -1,0 +1,6 @@
+# A source checkout builds locally. The standalone compose.yaml uses the release image.
+services:
+  app:
+    image: tovahive:local
+    pull_policy: never
+    build: .

@@ -1,0 +1,22 @@
+export default {
+  workTypeHint: "(You can ask AI to plan your team’s work types.)",
+  editType: "Edit type",
+  newType: "Add type",
+  duplicateType: "This ID is already in use. Choose another or edit the existing type.",
+  typeName: "Type name",
+  typeExample: "e.g. Design review",
+  typeIcon: "Icon",
+  iconNames: {
+    search: "Search", clipboard: "Checklist", code: "Code", rocket: "Rocket",
+    pen: "Pen", megaphone: "Megaphone", palette: "Palette", chart: "Chart",
+    tag: "Tag", file: "Document", compass: "Compass", flag: "Flag",
+    layers: "Layers", wrench: "Wrench", messages: "Messages", calendar: "Calendar",
+  },
+  typeKey: "Work type ID",
+  keyFormat: "Use 1–80 lowercase letters, digits, underscores or hyphens. Start with a letter or digit.",
+  keyHint: "AI employees use this ID to log work. It must be unique in this group and can’t be changed later.",
+  fixedKeyHint: "This ID is permanent, even if you rename the type.",
+  enableType: "Enable this type",
+  disabled: "Disabled",
+  edit: "Edit",
+};

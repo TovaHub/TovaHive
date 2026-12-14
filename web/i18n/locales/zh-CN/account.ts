@@ -1,0 +1,26 @@
+import type account from "../en/account";
+
+export default {
+  welcome: "欢迎使用 TovaHive",
+  firstAdminHint: "为管理员账号设置密码，长度为 8 至 250 个字符。",
+  createAdmin: "创建管理员账号",
+  creatingAdmin: "正在创建账号…",
+  showPassword: "显示密码",
+  hidePassword: "隐藏密码",
+  enter: "进入工作区",
+  signingIn: "正在登录…",
+  signIn: "账号登录",
+  signInHint: "使用个人账号管理项目。AI 负责人和员工通过项目 MCP 凭据接入。",
+  username: "用户名",
+  password: "密码",
+  passwordMismatch: "两次输入的新密码不一致。",
+  passwordSaved: "密码已更新，请使用新密码登录。",
+  changePassword: "修改密码",
+  displayName: "显示名称",
+  currentPassword: "当前密码",
+  newPassword: "新密码",
+  confirmPassword: "确认新密码",
+  passwordHint: "新密码需要 8–250 个字符。修改后请使用新密码重新登录。",
+  setupPassword: "设置新密码",
+  setupHint: "首次登录需要更新账号密码，完成后即可进入项目工作区。",
+} satisfies typeof account;

@@ -1,0 +1,39 @@
+name: tovahive
+services:
+  https:
+    profiles: [https]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    command: ["caddy", "reverse-proxy", "--from", "${STAFF_ORIGIN:-localhost}", "--to", "app:3302"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certificates:/data
+  app:
+    image: ${TOVAHIVE_IMAGE:-ghcr.io/tovahub/tovahive:latest}
+    init: true
+    restart: unless-stopped
+    environment:
+      TOVAHIVE_BIND: 0.0.0.0
+      STAFF_ORIGIN: "${STAFF_ORIGIN:-}"
+      TOVAHIVE_DB: /var/lib/tovahive/db/tovahive.sqlite
+      # Pass only a presence flag, never the old connection string.
+      TOVAHIVE_LEGACY: "${MONGO_URI+1}${MONGO_DB_NAME+1}"
+    volumes:
+      - sqlite:/var/lib/tovahive
+    ports:
+      - "127.0.0.1:3302:3302"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "4", "http://127.0.0.1:3302/api/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+
+volumes:
+  sqlite:
+  certificates:

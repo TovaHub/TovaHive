@@ -1,0 +1,46 @@
+@import "tailwindcss" source("../");
+@import "./base.css";
+@import "./workspace.css";
+@import "../components/common/common.css";
+@import "../pages/loginPage/loginPage.css";
+@import "../pages/projectPage/components/progress-feed.css";
+@import "../pages/projectPage/projectPage.css";
+@import "../pages/projectPage/components/live.css";
+@import "../pages/projectPage/components/group-settings.css";
+
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-subtle {
+  --scrollbar-thumb: rgb(73 91 115 / 18%);
+
+  &:is(:hover, :focus-within) {
+    --scrollbar-thumb: rgb(73 91 115 / 32%);
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+    &::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-corner {
+      background: transparent;
+      box-shadow: none;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 99px;
+    }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}

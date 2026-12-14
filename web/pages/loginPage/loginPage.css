@@ -1,0 +1,56 @@
+@layer components {
+  .login {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg);
+  }
+  .login-wrap {
+    width: min(100%, 390px);
+  }
+  .login-wrap > .brand {
+    margin-bottom: 22px;
+  }
+  .login-card {
+    @apply rounded-[6px] border border-(--line) bg-white p-7;
+  }
+  .login-icon {
+    margin-bottom: 15px;
+  }
+  .login h1 {
+    font-size: 28px;
+  }
+  .login-card > p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 8px 0 20px;
+  }
+  .login-card form > .field + .field {
+    margin-top: 14px;
+  }
+  .password-setup .dialog-body {
+    padding: 0;
+  }
+  .password-setup .dialog-foot {
+    padding: 16px 0 0;
+    border: 0;
+  }
+  .password-field {
+    display: flex;
+    position: relative;
+  }
+  .password-field input {
+    padding-right: 38px;
+  }
+  .password-field button {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+  }
+  .login-submit {
+    width: 100%;
+    margin-top: 18px;
+    justify-content: space-between;
+  }
+}

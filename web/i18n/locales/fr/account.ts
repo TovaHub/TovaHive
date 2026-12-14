@@ -1,0 +1,26 @@
+import type account from "../en/account";
+
+export default {
+  welcome: "Bienvenue sur TovaHive",
+  firstAdminHint: "Choisissez un mot de passe de 8 à 250 caractères pour votre compte administrateur.",
+  createAdmin: "Créer le compte administrateur",
+  creatingAdmin: "Création du compte…",
+  showPassword: "Afficher le mot de passe",
+  hidePassword: "Masquer le mot de passe",
+  enter: "Ouvrir l’espace de travail",
+  signingIn: "Connexion…",
+  signIn: "Se connecter",
+  signInHint: "Gérez vos projets avec votre compte. Les responsables et employés IA utilisent les identifiants MCP du projet.",
+  username: "Nom d’utilisateur",
+  password: "Mot de passe",
+  passwordMismatch: "Les nouveaux mots de passe ne correspondent pas.",
+  passwordSaved: "Mot de passe mis à jour. Connectez-vous avec le nouveau mot de passe.",
+  changePassword: "Modifier le mot de passe",
+  displayName: "Nom affiché",
+  currentPassword: "Mot de passe actuel",
+  newPassword: "Nouveau mot de passe",
+  confirmPassword: "Confirmer le mot de passe",
+  passwordHint: "Utilisez de 8 à 250 caractères. Après l’enregistrement, reconnectez-vous avec le nouveau mot de passe.",
+  setupPassword: "Définir un nouveau mot de passe",
+  setupHint: "Modifiez votre mot de passe avant d’accéder à votre espace de travail pour la première fois.",
+} satisfies typeof account;

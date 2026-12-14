@@ -1,0 +1,25 @@
+import type logs from "../en/logs";
+
+export default {
+  logs: "工作记录",
+  shortLogs: "记录",
+  members: "组内成员",
+  employees: "AI 员工",
+  noMembers: "暂无组内成员",
+  filterType: "按工作类型筛选",
+  emptyGroup: "暂无组内回报",
+  searchMembers: "搜索成员",
+  searchEmployees: "搜索员工",
+  noEmployeeMatches: "找不到匹配的员工",
+  noMemberMatches: "找不到匹配的成员",
+  unknownEmployee: "未知员工",
+  emptyLogs: "暂无工作记录",
+  reloadLogs: "重新读取工作记录",
+  noLogMatches: "没有符合筛选条件的记录",
+  clear: "清除筛选",
+  pagination: "记录分页",
+  previousPage: "上一页",
+  nextPage: "下一页",
+  groupLogs: (name: string) => name + "的工作记录",
+  page: (n: number) => `第 ${n} 页`,
+} satisfies typeof logs;

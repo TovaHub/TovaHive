@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>TovaHive</title>
+  <path d="M17 5h-6.5a5.5 5.5 0 0 0 0 11h11a5.5 5.5 0 0 1 0 11H15"
+        fill="none" stroke="#1854CE" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#149BDD">
+    <circle cx="27" cy="5" r="3"/>
+    <circle cx="5" cy="27" r="3"/>
+  </g>
+</svg>

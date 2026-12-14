@@ -1,0 +1,25 @@
+import type logs from "../en/logs";
+
+export default {
+  logs: "作業記録",
+  shortLogs: "記録",
+  members: "グループメンバー",
+  employees: "AI スタッフ",
+  noMembers: "まだメンバーがいません",
+  filterType: "作業の種類で絞り込む",
+  emptyGroup: "このグループにはまだ作業記録がありません",
+  searchMembers: "メンバーを検索",
+  searchEmployees: "スタッフを検索",
+  noEmployeeMatches: "該当するスタッフがいません",
+  noMemberMatches: "該当するメンバーがいません",
+  unknownEmployee: "不明なスタッフ",
+  emptyLogs: "まだ作業記録がありません",
+  reloadLogs: "作業記録を再読み込み",
+  noLogMatches: "該当する作業記録がありません",
+  clear: "絞り込みを解除",
+  pagination: "作業記録のページ",
+  previousPage: "前のページ",
+  nextPage: "次のページ",
+  groupLogs: (name: string) => `${name}の作業記録`,
+  page: (n: number) => `${n}ページ`,
+} satisfies typeof logs;

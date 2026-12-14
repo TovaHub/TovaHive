@@ -1,0 +1,192 @@
+@layer components {
+  .dialog[open]:has(> .group-settings) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    width: min(1000px, calc(100vw - 64px));
+    height: min(780px, 88dvh);
+    overflow: hidden;
+    border: none;
+    border-radius: 16px;
+  }
+  .dialog:has(> .group-settings) > .dialog-head {
+    padding: 12px 20px 6px 28px;
+    border: none;
+  }
+  .dialog:has(> .group-settings) > .dialog-head h2 {
+    overflow-wrap: anywhere;
+    max-height: 15dvh;
+    overflow: auto;
+  }
+  .group-settings {
+    display: grid;
+    grid-template-columns: clamp(190px, 22%, 220px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-width: 0;
+    --content-top: 12px;
+  }
+  .group-settings nav a,
+  .member-controls header,
+  .member-settings li,
+  .member-option,
+  .owner-option,
+  .avatar-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .group-settings nav {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    overflow: auto;
+    padding: var(--content-top) 4px 20px 16px;
+  }
+  .group-settings nav a {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--soft-ink);
+  }
+  .group-settings nav a:hover { color: var(--brand); }
+  .group-settings nav a[aria-current] {
+    color: var(--brand);
+    background: #e7f0ff;
+    font-weight: 600;
+  }
+  .group-settings nav small, .member-controls small {
+    color: var(--soft-ink);
+    font-size: 12px;
+    font-weight: 400;
+    margin-inline-start: 4px;
+  }
+  .group-settings nav small { margin-inline-start: auto; }
+  .group-pane {
+    min-height: 0;
+    overflow-y: auto;
+    background: var(--surface);
+    padding: var(--content-top) 32px 28px 24px;
+  }
+  .group-pane > section { max-width: 800px; }
+  .member-controls {
+    position: sticky;
+    top: calc(-1 * var(--content-top));
+    background: var(--surface);
+    padding-block: 8px 12px;
+    z-index: 1;
+  }
+  .member-controls header { min-height: 36px; flex-wrap: wrap; }
+  .member-controls header h3 { margin-inline-end: auto; }
+  .member-controls .field, .member-controls p { margin-top: 10px; }
+  .member-controls .field { max-width: 340px; }
+  .member-settings > ul { container-type: inline-size; }
+  .member-settings li {
+    min-height: 62px;
+    padding-block: 6px;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+  }
+  .member-settings li .avatar { width: 36px; height: 36px; font-size: 14px; }
+  .avatar-edit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+    margin: -2px -8px;
+    text-align: start;
+    border-radius: 8px;
+  }
+  .avatar-edit:hover { background: var(--surface-subtle); }
+  .avatar-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--soft-ink);
+    font-size: 13px;
+  }
+  .avatar-edit:is(:hover, :focus-visible) .avatar-action { color: var(--brand); }
+  .member-identity {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 32cqi minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    min-width: 0;
+  }
+  .member-identity strong { font-weight: 550; }
+  .member-identity span, .owner-option { color: var(--soft-ink); font-size: 13px; }
+  .owner-label { font-size: 12px; font-weight: 500; color: var(--green); }
+  .member-option { flex: 1; min-width: 0; }
+  .member-option, .owner-option { cursor: pointer; min-height: 44px; border-radius: 6px; }
+  .owner-option { gap: 6px; }
+  .member-settings li input { flex: none; width: 16px; height: 16px; accent-color: var(--brand); }
+  .member-settings li label:has(:focus-visible) { background: var(--accent-soft); }
+  .member-settings .text-btn { min-height: 36px; }
+  .group-types h3 { min-height: 44px; align-content: center; }
+  .avatar-preview { gap: 16px; overflow-wrap: anywhere; }
+  .avatar-preview .avatar { width: 56px; height: 56px; font-size: 21px; }
+  .avatar-choices {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    margin-top: 20px;
+    gap: 6px;
+    min-width: 0;
+  }
+  .avatar-choices label {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    min-height: 54px;
+    position: relative;
+    border-radius: 9px;
+  }
+  .avatar-choices .avatar { width: 36px; height: 36px; font-size: 15px; }
+  .avatar-choices label:hover { background: var(--surface-subtle); }
+  .avatar-choices label:has(:checked) { background: #e2edff; }
+  .avatar-choices label > svg {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    stroke-width: 3;
+    color: var(--brand);
+  }
+  .avatar-choices label:has(:focus-visible) { background: #c5dcff; }
+  @media (max-width: 760px) {
+    .dialog[open]:has(> .group-settings) {
+      width: 100%;
+      max-width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+    }
+    .dialog:has(> .group-settings) > .dialog-head { padding: 6px 10px 0 var(--gutter); }
+    .group-settings {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    .group-settings nav {
+      display: flex;
+      white-space: nowrap;
+      padding: 6px var(--gutter) 10px;
+    }
+    .group-settings nav a { gap: 6px; padding-inline: 8px; }
+    .group-pane { padding: 0 var(--gutter) 32px; }
+    .member-controls { top: 0; }
+    .group-types { padding-top: 12px; }
+    .member-settings li, .member-option, .avatar-edit { gap: 8px; }
+    .owner-option, .owner-label, .avatar-action { max-width: 28%; }
+    .member-controls header { gap: 6px; }
+  }
+  @media (max-width: 940px) {
+    .member-identity { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+  @media (max-width: 520px) {
+    .avatar-action { font-size: 0; gap: 0; }
+    .avatar-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-height: 540px) {
+    .member-controls { position: static; }
+  }
+}

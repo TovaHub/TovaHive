@@ -1,0 +1,11 @@
+[workspace]
+members = ["server"]
+resolver = "3"
+
+# Keep password derivation practical even when testing a debug build.
+[profile.dev.package.scrypt]
+opt-level = 3
+[profile.dev.package.salsa20]
+opt-level = 3
+[profile.release]
+strip = true

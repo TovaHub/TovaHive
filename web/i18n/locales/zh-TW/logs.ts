@@ -1,0 +1,25 @@
+import type logs from "../en/logs";
+
+export default {
+  logs: "工作紀錄",
+  shortLogs: "紀錄",
+  members: "組內成員",
+  employees: "AI 員工",
+  noMembers: "組內尚無成員",
+  filterType: "依工作類型篩選",
+  emptyGroup: "組內尚無工作紀錄",
+  searchMembers: "搜尋成員",
+  searchEmployees: "搜尋員工",
+  noEmployeeMatches: "找不到符合條件的員工",
+  noMemberMatches: "找不到符合條件的成員",
+  unknownEmployee: "未知員工",
+  emptyLogs: "尚無工作紀錄",
+  reloadLogs: "重新載入工作紀錄",
+  noLogMatches: "沒有符合條件的紀錄",
+  clear: "清除篩選",
+  pagination: "紀錄分頁",
+  previousPage: "上一頁",
+  nextPage: "下一頁",
+  groupLogs: (name: string) => `${name}的工作紀錄`,
+  page: (n: number) => `第 ${n} 頁`,
+} satisfies typeof logs;

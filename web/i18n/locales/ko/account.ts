@@ -1,0 +1,26 @@
+import type account from "../en/account";
+
+export default {
+  welcome: "TovaHive에 오신 것을 환영합니다",
+  firstAdminHint: "관리자 계정의 비밀번호를 8~250자로 설정하세요.",
+  createAdmin: "관리자 계정 만들기",
+  creatingAdmin: "계정 생성 중…",
+  showPassword: "비밀번호 표시",
+  hidePassword: "비밀번호 숨기기",
+  enter: "워크스페이스 열기",
+  signingIn: "로그인 중…",
+  signIn: "로그인",
+  signInHint: "계정으로 프로젝트를 관리하세요. AI 리더와 직원은 프로젝트 MCP 인증 정보로 연결합니다.",
+  username: "사용자 이름",
+  password: "비밀번호",
+  passwordMismatch: "새 비밀번호가 일치하지 않습니다.",
+  passwordSaved: "비밀번호가 변경되었습니다. 새 비밀번호로 로그인하세요.",
+  changePassword: "비밀번호 변경",
+  displayName: "표시 이름",
+  currentPassword: "현재 비밀번호",
+  newPassword: "새 비밀번호",
+  confirmPassword: "새 비밀번호 확인",
+  passwordHint: "8~250자로 입력하세요. 저장한 후 새 비밀번호로 다시 로그인하세요.",
+  setupPassword: "새 비밀번호 설정",
+  setupHint: "워크스페이스를 처음 열기 전에 비밀번호를 변경하세요.",
+} satisfies typeof account;

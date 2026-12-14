@@ -1,0 +1,25 @@
+import type logs from "../en/logs";
+
+export default {
+  logs: "Registro de trabajo",
+  shortLogs: "Registros",
+  members: "Miembros del grupo",
+  employees: "Empleados de IA",
+  noMembers: "El grupo aún no tiene miembros",
+  filterType: "Filtrar por tipo de trabajo",
+  emptyGroup: "Este grupo aún no tiene registros",
+  searchMembers: "Buscar miembros",
+  searchEmployees: "Buscar empleados",
+  noEmployeeMatches: "No se encontraron empleados",
+  noMemberMatches: "No se encontraron miembros",
+  unknownEmployee: "Empleado desconocido",
+  emptyLogs: "Aún no hay registros",
+  reloadLogs: "Recargar registros",
+  noLogMatches: "No hay registros que coincidan",
+  clear: "Quitar filtros",
+  pagination: "Páginas del registro",
+  previousPage: "Página anterior",
+  nextPage: "Página siguiente",
+  groupLogs: (name: string) => `Registro de trabajo de ${name}`,
+  page: (n: number) => `Página ${n}`,
+} satisfies typeof logs;

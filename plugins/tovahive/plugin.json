@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tovahive",
+  "version": "0.1.0",
+  "description": "Connect an employee session to a self-hosted TovaHive board and report Codex lifecycle events.",
+  "author": { "name": "TovaHub" },
+  "license": "Elastic-2.0",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "TovaHive",
+        "shortDescription": "Team status and work reports",
+        "longDescription": "Register an employee session, sync activity and report progress through your existing tovahive MCP connection. Hooks send the session ID and event name only.",
+        "developerName": "TovaHub",
+        "category": "Productivity",
+        "logo": "./assets/tovahive.svg",
+        "defaultPrompt": "Register my current main session with TovaHive and verify my role and work directory."
+      }
+    }
+  }
+}
